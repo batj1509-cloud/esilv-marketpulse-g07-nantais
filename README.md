@@ -32,6 +32,17 @@ On Windows PowerShell:
 
 ```powershell
 py -3.13 -m venv .venv
+```
+
+If PowerShell cannot find `py`, check that `python --version` reports Python 3.13, then run:
+
+```powershell
+python -m venv .venv
+```
+
+Activate the environment after creating it:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
