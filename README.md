@@ -63,3 +63,15 @@ Open [the local dashboard](http://127.0.0.1:8050/) in a browser while the Dash c
 - [Shared application snapshot](labs/12_MARKETPULSE_APPLICATION_SNAPSHOT_CONTRACT.md)
 - [Bloomberg field mapping](docs/BLOOMBERG_FIELD_MAPPING.md)
 - [Checkpoint evidence](evidence/README.md). Checkpoint C belongs under `evidence/checkpoint-c/<github-username>/`.
+
+## Continuous integration
+
+GitHub Actions runs Ruff and then pytest on pull requests. Use the same checks from the repository root:
+
+```bash
+ruff check .
+ruff format --check .
+pytest -q
+```
+
+On `main`, the Release workflow reruns those checks and creates an annotated SemVer tag when the commits since the previous tag warrant a version change. Use Conventional Commit titles for squash merges (`feat:` for minor changes and `fix:` for patches).
