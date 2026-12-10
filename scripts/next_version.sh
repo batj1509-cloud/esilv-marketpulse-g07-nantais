@@ -3,7 +3,10 @@
 set -euo pipefail
 
 last_tag() {
-  git describe --tags --abbrev=0 --match 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null || echo v0.0.0
+  # Accept existing v-prefixed releases and use bare SemVer for new tags.
+  git describe --tags --abbrev=0 \
+    --match '[0-9]*.[0-9]*.[0-9]*' \
+    --match 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null || echo 0.0.0
 }
 
 commits_since() {
@@ -32,9 +35,9 @@ next_version() {
   local major minor patch
   IFS=. read -r major minor patch <<< "${1#v}"
   case "$2" in
-    major) echo "v$((major + 1)).0.0" ;;
-    minor) echo "v$major.$((minor + 1)).0" ;;
-    patch) echo "v$major.$minor.$((patch + 1))" ;;
+    major) echo "$((major + 1)).0.0" ;;
+    minor) echo "$major.$((minor + 1)).0" ;;
+    patch) echo "$major.$minor.$((patch + 1))" ;;
   esac
 }
 
