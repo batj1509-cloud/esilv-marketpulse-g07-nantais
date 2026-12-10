@@ -39,3 +39,8 @@ def test_relative_performance_is_in_percentage_points():
 
 def test_period_gain_returns_the_absolute_change():
     assert calculate_period_gain([{"close": 80}, {"close": 90}]) == 10
+
+
+def test_period_gain_rejects_empty_prices():
+    with pytest.raises(ValueError, match="At least one price is required"):
+        calculate_period_gain([])
