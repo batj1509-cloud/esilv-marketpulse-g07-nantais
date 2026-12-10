@@ -9,12 +9,6 @@ from analytics import (
     calculate_relative_performance,
 )
 
-# Yahoo provider (TD09)
-from providers.yahoo_provider import (
-    YAHOO_SYMBOLS,
-    fetch_yahoo_prices,
-)
-
 # Bloomberg provider (TD10)
 from providers.bloomberg_provider import (
     ACCESS_MODE,
@@ -37,21 +31,6 @@ def load_instruments():
 # --------------------------------------------------
 # PROVIDER FUNCTIONS
 # --------------------------------------------------
-
-def load_yahoo_prices(asset):
-    """Load canonical prices from Yahoo Finance."""
-    ticker = asset["ticker"]
-
-    if ticker not in YAHOO_SYMBOLS:
-        raise ValueError(f"No Yahoo symbol configured for {ticker}.")
-
-    return fetch_yahoo_prices(
-        YAHOO_SYMBOLS[ticker],
-        ticker,
-        PERIOD,
-        INTERVAL,
-    )
-
 
 def load_bloomberg_prices(asset):
     """Load and normalize approved Bloomberg-stage prices."""

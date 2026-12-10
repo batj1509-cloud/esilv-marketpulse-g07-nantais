@@ -22,7 +22,7 @@
 
 - Instrument: AAPL - Apple Inc.
 - Benchmark: SP500 - S&P 500
-- Provider: CSV
+- Provider stage: Bloomberg · `APPROVED_SAMPLE`
 
 ## Working agreement
 
