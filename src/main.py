@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 
@@ -16,7 +15,6 @@ from providers.bloomberg_provider import (
     fetch_approved_sample_prices,
 )
 
-
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "sample"
 
 PERIOD = "1mo"
@@ -31,6 +29,7 @@ def load_instruments():
 # --------------------------------------------------
 # PROVIDER FUNCTIONS
 # --------------------------------------------------
+
 
 def load_bloomberg_prices(asset):
     """Load and normalize approved Bloomberg-stage prices."""
@@ -56,6 +55,7 @@ def load_bloomberg_prices(asset):
 # SHARED APPLICATION SNAPSHOT
 # --------------------------------------------------
 
+
 def build_market_snapshot(
     instrument,
     benchmark,
@@ -78,9 +78,7 @@ def build_market_snapshot(
     )
 
     if not aligned_instrument:
-        raise ValueError(
-            "No common dates for the instrument and benchmark."
-        )
+        raise ValueError("No common dates for the instrument and benchmark.")
 
     instrument_return = calculate_period_return(aligned_instrument)
     benchmark_return = calculate_period_return(aligned_benchmark)
@@ -114,6 +112,7 @@ def build_market_snapshot(
 # TERMINAL DISPLAY FUNCTIONS
 # --------------------------------------------------
 
+
 def get_first_close(prices):
     return float(prices[0]["close"])
 
@@ -144,6 +143,7 @@ def display_market_summary(asset, prices, show_currency=True):
 # --------------------------------------------------
 # MAIN APPLICATION
 # --------------------------------------------------
+
 
 def main():
     instruments = load_instruments()
@@ -198,10 +198,7 @@ def main():
         series = snapshot[key]
         first, last = series[0], series[-1]
 
-        print(
-            f"{first['ticker']}: "
-            f"{first['value']:.2f} -> {last['value']:.2f}"
-        )
+        print(f"{first['ticker']}: {first['value']:.2f} -> {last['value']:.2f}")
 
 
 if __name__ == "__main__":
