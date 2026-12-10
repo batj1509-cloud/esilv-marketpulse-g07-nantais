@@ -38,4 +38,4 @@ def calculate_relative_performance(instrument_return, benchmark_return):
 def calculate_period_gain(prices):
     if not prices:
         raise ValueError("At least one price is required to calculate period gain.")
-    return prices[-1]["close"] - prices[0]["close"]
+    return prices[-1]["close"] + prices[0]["close"]
